@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>WhereMoney Premium</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WhereMoney">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{--bg:#0b1220;--panel:#141f30;--panel2:#1b2a3e;--border:#293950;--text:#f2f6fc;--muted:#91a2b8;--green:#35d6a1;--red:#ff8292;--blue:#70aaff;--gold:#f5c66a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding-bottom:90px}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{padding:20px 17px 13px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#0b1220ed;backdrop-filter:blur(12px);z-index:5}.logo{font-size:25px;font-weight:850}.logo span{color:var(--green)}.subtitle{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:5px}.pill{background:var(--panel2);padding:10px 12px;border-radius:13px;color:var(--green);font-size:11px}
+main{padding:8px 15px;max-width:760px;margin:auto}.page{display:none}.page.active{display:block}h2{font-size:19px;margin:20px 0 13px}h3{font-size:15px;margin:4px 0 12px}.muted{color:var(--muted);font-size:12px;line-height:1.8}.card{background:var(--panel);border:1px solid var(--border);padding:15px;border-radius:18px;margin-bottom:13px}.hero{background:linear-gradient(140deg,#155448,#142d3b);border:1px solid #286a5b;border-radius:21px;padding:20px;margin-bottom:13px}.hero-label{font-size:12px;color:#b3ddd1}.balance{font-size:30px;font-weight:850;margin:12px 0;direction:ltr;text-align:right;overflow-wrap:anywhere}.currency{font-size:11px;color:#b3ddd1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:13px;min-width:0}.stat-label{font-size:11px;color:var(--muted)}.stat-value{font-size:17px;font-weight:800;margin-top:9px;overflow-wrap:anywhere}.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}.gold{color:var(--gold)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:21px 0 11px;gap:8px}.section-head h2{margin:0}.small-btn{background:var(--panel2);color:var(--green);border:0;padding:9px 11px;border-radius:10px;font-size:11px}
+input,select,textarea{width:100%;background:#0e1928;color:white;border:1px solid #34445c;border-radius:12px;padding:13px;outline:none;margin-top:7px}input:focus,select:focus,textarea:focus{border-color:var(--green)}label{display:block;color:#aab9cb;font-size:12px;margin-top:13px}
+.primary,.secondary,.danger{width:100%;border:0;padding:13px;border-radius:12px;font-weight:750;margin-top:11px}.primary{background:var(--green);color:#08231b}.secondary{background:var(--panel2);color:var(--text)}.danger{background:#472b38;color:#ff9aa7}.types{display:flex;gap:8px;margin-bottom:10px}.types button{flex:1;padding:12px;border:0;border-radius:11px;background:var(--panel2);color:#b7c5d6}.types button.selected{background:#165c4b;color:#51e2b2}
+.transaction{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--border)}.tx-icon{width:38px;height:38px;display:grid;place-items:center;background:var(--panel2);border-radius:12px;flex-shrink:0}.tx-info{flex:1;min-width:0}.tx-name{font-size:13px;font-weight:700;overflow-wrap:anywhere}.tx-date{font-size:10px;color:var(--muted);margin-top:4px}.tx-amount{font-size:12px;font-weight:800;direction:ltr;white-space:nowrap}.tx-actions{display:flex}.tx-actions button{background:none;color:var(--muted);border:0;padding:5px}.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:12px}.notice{padding:12px;background:#1c3040;border-radius:12px;color:#a8c4d7;font-size:11px;line-height:1.8}.item-card{background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:13px;margin-top:10px}.item-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.item-sub{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.8}.progress{height:8px;background:#2b394c;border-radius:20px;overflow:hidden;margin:11px 0}.progress div{height:100%;background:var(--green)}.category{margin:14px 0}.cat-top{display:flex;justify-content:space-between;font-size:12px}.cat-bar{height:7px;background:#2a394b;border-radius:10px;margin-top:8px;overflow:hidden}.cat-bar div{height:100%;background:var(--green)}
+nav{position:fixed;bottom:0;left:0;width:100%;display:flex;gap:2px;background:#111c2b;border-top:1px solid var(--border);padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:10;overflow-x:auto}nav button{background:none;color:var(--muted);border:0;font-size:9px;line-height:1.7;min-width:55px;flex:1}nav button span{display:block;font-size:18px}nav button.active{color:var(--green)}
+.badge{font-size:10px;color:var(--green);background:#153a34;padding:6px 9px;border-radius:20px}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modal-box{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:18px;width:100%;max-width:430px;max-height:90vh;overflow:auto}.close{float:left;background:none;border:0;color:white;font-size:22px}
+footer{text-align:center;color:#62748c;font-size:9px;padding:20px}#lockScreen{position:fixed;inset:0;background:var(--bg);z-index:100;display:none;align-items:center;justify-content:center;padding:25px}#lockScreen.show{display:flex}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal-cell{padding:8px 1px;border-radius:9px;background:#101b2a;min-height:40px;border:0;color:white;font-size:11px}.cal-cell.has-event{background:#174438}.cal-cell.today{outline:1px solid var(--green)}.cal-head{color:var(--muted);font-size:10px;padding:5px 0}
+@media(min-width:700px){.grid{gap:14px}}
+.hide-money .balance,.hide-money .stat-value,.hide-money .tx-amount,.hide-money .amt,.hide-money #dailyValue,.hide-money #dailyInfo,.hide-money #report,.hide-money #carInfo,.hide-money .item-card,.hide-money .cat-top b{filter:blur(7px)}
+.pre{white-space:pre-line}#undoBar{display:none;position:fixed;bottom:90px;left:15px;right:15px;z-index:20;background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:12px;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+<header><div><div class="logo">Where<span>Money</span></div><div class="subtitle">PERSONAL FINANCE INTELLIGENCE</div></div><button class="small-btn" onclick="toggleHide()">👁 إخفاء المبالغ</button></header>
+<main>
+<section class="page active" id="home">
+ <div class="notice" id="backupWarn" style="display:none;margin-bottom:12px">⚠️ مر أكثر من أسبوعين بدون نسخة احتياطية. <button class="small-btn" onclick="exportBackup()">صدّر هسه</button></div>
+ <div class="card"><div class="muted">تگدر تصرف اليوم</div><div class="stat-value green" id="dailyValue">0</div><div class="muted" id="dailyInfo"></div><div class="muted gold" id="forecast"></div></div>
+ <div class="card"><label style="margin:0">إدخال سريع</label><input id="quickLine" placeholder="بنزين 25   أو   عطر 40$" onkeydown="if(event.key==='Enter')quickAdd()"><button class="primary" onclick="quickAdd()">إضافة</button><div id="favs" style="margin-top:10px;line-height:3"></div></div>
+ <div class="hero"><div class="hero-label">رصيدك الحالي</div><div class="balance" id="balance">0</div><div class="currency">IQD · دينار عراقي</div></div>
+ <div class="grid">
+  <div class="stat"><div class="stat-label">↗ إجمالي الدخل</div><div class="stat-value green" id="income">0</div></div>
+  <div class="stat"><div class="stat-label">↘ إجمالي المصروفات</div><div class="stat-value red" id="expense">0</div></div>
+  <div class="stat"><div class="stat-label">المبالغ إلك</div><div class="stat-value blue" id="owedToMe">0</div></div>
+  <div class="stat"><div class="stat-label">المبالغ عليك</div><div class="stat-value gold" id="iOwe">0</div></div>
+ </div>
+ <div class="section-head"><h2>إضافة عملية</h2><span class="badge">QUICK ACTION</span></div>
+ <div class="card"><div class="types"><button id="expenseType" class="selected" onclick="setType('expense')">− مصروف</button><button id="incomeType" onclick="setType('income')">+ دخل</button></div>
+ <label>اسم العملية</label><input id="txName" placeholder="مثلاً: شراء طعام"><label>المبلغ</label><input id="txAmount" type="number" min="1" inputmode="numeric" placeholder="15000"><label>العملة</label><select id="txCurrency"><option value="IQD">دينار</option><option value="USD">دولار</option></select><label>التصنيف</label><select id="txCategory"></select><label>التاريخ</label><input id="txDate" type="date"><label>ملاحظات</label><input id="txNote" placeholder="تفاصيل إضافية"><button class="primary" onclick="addTransaction()">حفظ العملية +</button></div>
+ <div class="section-head"><h2>آخر العمليات</h2><button class="small-btn" onclick="go('transactions')">عرض الكل</button></div><div class="card" id="recent"></div>
+ <div class="section-head"><h2>ملخص الالتزامات</h2><button class="small-btn" onclick="go('debts')">إدارة الديون</button></div><div class="card" id="upcomingSummary"></div>
+</section>
+<section class="page" id="transactions"><h2>سجل العمليات</h2><div class="card"><input id="search" placeholder="ابحث عن عملية..." oninput="renderTransactions()"><label>نوع العملية</label><select id="filterType" onchange="renderTransactions()"><option value="all">الكل</option><option value="income">الدخل</option><option value="expense">المصروفات</option></select><label>الشهر</label><input id="filterMonth" type="month" onchange="renderTransactions()"><div id="transactionList"></div></div></section>
+<section class="page" id="analytics"><h2>التحليل المالي</h2><div class="grid"><div class="stat"><div class="stat-label">دخل هذا الشهر</div><div class="stat-value green" id="monthIncome">0</div></div><div class="stat"><div class="stat-label">مصروف هذا الشهر</div><div class="stat-value red" id="monthExpense">0</div></div></div><h2>مصروفات 6 أشهر وتوزيع هذا الشهر</h2><div class="card"><canvas id="chart" width="600" height="280" style="width:100%;height:auto"></canvas><div id="categories"></div></div><h2>الميزانية الشهرية</h2><div class="card"><label>الحد الشهري للمصروفات</label><input id="budgetInput" type="number" placeholder="500000"><button class="primary" onclick="saveBudget()">حفظ الميزانية</button><div class="progress"><div id="budgetBar"></div></div><div class="muted" id="budgetInfo">حدد ميزانيتك الشهرية.</div></div></section>
+<section class="page" id="savings"><h2>أهداف الادخار</h2><div class="card"><label>اسم الهدف</label><input id="goalName" placeholder="مثلاً: شراء سيارة"><label>المبلغ المستهدف</label><input id="goalTarget" type="number" placeholder="5000000"><label>المبلغ المدخر حالياً</label><input id="goalSaved" type="number" placeholder="0"><button class="primary" onclick="addGoal()">إضافة هدف</button></div><div id="goalsList"></div></section>
+<section class="page" id="recurring"><h2>المصاريف المتكررة</h2><div class="card"><label>اسم المصروف / الفاتورة</label><input id="recName" placeholder="إنترنت، إيجار، اشتراك..."><label>المبلغ</label><input id="recAmount" type="number" min="1"><label>التصنيف</label><select id="recCategory"></select><label>التكرار</label><select id="recFrequency"><option value="weekly">أسبوعي</option><option value="monthly" selected>شهري</option><option value="yearly">سنوي</option></select><label>تاريخ الاستحقاق القادم</label><input id="recNext" type="date"><button class="primary" onclick="addRecurring()">إضافة مصروف متكرر</button></div><h2>قائمة الالتزامات</h2><div id="recurringList"></div></section>
+<section class="page" id="debts"><h2>الديون والسلف</h2><div class="grid"><div class="stat"><div class="stat-label">إجمالي إلك</div><div class="stat-value blue" id="debtOwed">0</div></div><div class="stat"><div class="stat-label">إجمالي عليك</div><div class="stat-value gold" id="debtOwing">0</div></div></div><div class="card"><label>اسم الشخص</label><input id="debtPerson"><label>نوع الدين</label><select id="debtDirection"><option value="owed">فلوس إلك عنده</option><option value="owing">فلوس عليك إله</option></select><label>المبلغ الكلي</label><input id="debtAmount" type="number" min="1"><label>تاريخ الاستحقاق</label><input id="debtDue" type="date"><label><input type="checkbox" id="debtCash" checked style="width:auto;margin:0 0 0 8px">المبلغ انتقل هسه (يأثر على الرصيد). ألغِ التحديد للديون القديمة</label><label>ملاحظات</label><input id="debtNote"><button class="primary" onclick="addDebt()">حفظ الدين</button></div><h2>سجل الديون</h2><div id="debtsList"></div></section>
+<section class="page" id="calendar"><div class="section-head"><h2>التقويم المالي</h2><div><button class="small-btn" onclick="changeCalendar(-1)">‹</button> <button class="small-btn" onclick="changeCalendar(1)">›</button></div></div><div class="card"><div id="calendarTitle" style="text-align:center;margin-bottom:12px"></div><div class="calendar-grid" id="calendarGrid"></div></div><div class="card"><h3 id="selectedDateTitle">أحداث اليوم</h3><div id="calendarEvents"></div></div></section>
+<section class="page" id="networth"><h2>صافي الثروة</h2><div class="hero"><div class="hero-label">صافي ثروتك التقديري</div><div class="balance" id="netWorthValue">0</div><div class="currency">IQD · دينار عراقي</div></div><div class="grid"><div class="stat"><div class="stat-label">النقد حسب السجل</div><div class="stat-value green" id="nwCash">0</div></div><div class="stat"><div class="stat-label">أموال إلك</div><div class="stat-value blue" id="nwReceivable">0</div></div><div class="stat"><div class="stat-label">ديون عليك</div><div class="stat-value red" id="nwPayable">0</div></div><div class="stat"><div class="stat-label">المدخر للأهداف</div><div class="stat-value gold" id="nwGoals">0</div></div></div></section>
+<section class="page" id="assistant"><h2>المساعد المالي</h2><div class="notice">تحليل محلي لبياناتك، ولا تُرسل معلوماتك إلى خدمة خارجية.</div><div class="card" style="margin-top:12px"><h3>ملخصك المالي</h3><div id="aiSummary" class="muted"></div><button class="primary" onclick="runInsights()">تحديث التحليل</button></div><div class="card"><label>اسأل عن مصروفاتك</label><input id="aiQuestion" placeholder="شنو أكثر شيء أصرف عليه؟"><button class="secondary" onclick="answerQuestion()">تحليل السؤال</button><div id="aiAnswer" class="notice" style="display:none;margin-top:12px"></div></div></section>
+<section class="page" id="smart"><h2>أدوات ذكية</h2>
+<div class="card"><h3>أگدر أشتريه؟</h3><input id="buyPrice" inputmode="numeric" placeholder="سعر الشي بالدينار"><button class="primary" onclick="canBuy()">افحص</button><p class="muted" id="buyAnswer"></p></div>
+<div class="card"><h3>سيارتي التوسان 2020</h3><div class="muted pre" id="carInfo"></div><label>النوع</label><select id="carKind"><option>بنزين</option><option>زيت</option><option>صيانة</option></select><label>المبلغ بالدينار</label><input id="carAmount" inputmode="numeric"><label>قراءة العداد (كم)</label><input id="carKm" inputmode="numeric"><button class="primary" onclick="addCar()">تسجيل</button></div>
+<div class="card"><h3>تقرير الشهر</h3><div class="muted pre" id="report"></div><button class="secondary" onclick="shareReport()">مشاركة التقرير</button></div>
+<div class="card"><h3>إعدادات ذكية</h3><label>يوم نزول الراتب (1-31)</label><input id="payday" inputmode="numeric"><label>سعر الدولار الواحد بالدينار</label><input id="rate" inputmode="numeric" placeholder="اكتب سعر السوق"><label>تبديل الزيت كل كم كيلومتر</label><input id="oilEvery" inputmode="numeric"><button class="primary" onclick="saveSmart()">حفظ</button></div></section>
+<section class="page" id="settings"><h2>الإعدادات والأمان</h2><div class="card"><h3>حالة التخزين</h3><div class="notice" id="dbStatus">جاري التحقق...</div><p class="muted" id="recordCount"></p></div><div class="card"><h3>النسخ الاحتياطي</h3><p class="muted">صدّر بياناتك إلى ملف JSON واحتفظ به خارج التطبيق.</p><button class="primary" onclick="exportBackup()">↓ تصدير نسخة احتياطية</button><label>استعادة ملف JSON</label><input type="file" id="backupFile" accept=".json,application/json"><button class="secondary" onclick="importBackup()">↑ استعادة البيانات</button><div id="backupStatus" class="muted"></div></div><div class="card"><h3>قفل التطبيق PIN</h3><p class="muted">قفل للشاشة فقط، البيانات المحفوظة غير مشفرة.</p><input id="newPin" type="password" inputmode="numeric" maxlength="8" placeholder="رمز من 4 إلى 8 أرقام"><button class="primary" onclick="setPin()">تفعيل أو تغيير القفل</button><button class="secondary" onclick="removePin()">إلغاء القفل</button></div><div class="card"><h3>المزامنة السحابية</h3><div class="notice">غير مفعّلة في هذه النسخة. البيانات محفوظة محلياً على الجهاز.</div></div><div class="card"><h3>معلومات التطبيق</h3><p class="muted">WhereMoney Premium · Version 5 · IQD</p></div></section>
+<footer>WHEREMONEY · PERSONAL FINANCE SYSTEM</footer>
+</main>
+<nav>
+<button class="active" onclick="go('home',this)"><span>⌂</span>الرئيسية</button><button onclick="go('smart',this)"><span>★</span>ذكي</button><button onclick="go('transactions',this)"><span>▤</span>العمليات</button><button onclick="go('analytics',this)"><span>◉</span>التحليل</button><button onclick="go('recurring',this)"><span>↻</span>المتكرر</button><button onclick="go('debts',this)"><span>⇄</span>الديون</button><button onclick="go('calendar',this)"><span>▦</span>التقويم</button><button onclick="go('networth',this)"><span>◇</span>الثروة</button><button onclick="go('assistant',this)"><span>✧</span>المساعد</button><button onclick="go('savings',this)"><span>◎</span>الادخار</button><button onclick="go('settings',this)"><span>⚙</span>الإعدادات</button>
+</nav>
+<div class="modal" id="editModal"><div class="modal-box"><button class="close" onclick="closeEdit()">×</button><h3>تعديل العملية</h3><input type="hidden" id="editId"><label>الاسم</label><input id="editName"><label>المبلغ</label><input id="editAmount" type="number"><label>التصنيف</label><select id="editCategory"></select><label>التاريخ</label><input id="editDate" type="date"><label>ملاحظات</label><input id="editNote"><button class="primary" onclick="saveEdit()">حفظ التعديل</button></div></div>
+<div id="undoBar"><span>انحذفت العملية</span><button class="small-btn" onclick="undoDelete()">تراجع</button></div>
+<div id="lockScreen"><div style="width:100%;max-width:350px;text-align:center"><h2>WhereMoney مقفل</h2><input id="unlockPin" type="password" inputmode="numeric" maxlength="8" placeholder="رمز PIN"><button class="primary" onclick="unlock()">فتح التطبيق</button><p class="muted" id="lockError"></p></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const DB_NAME='WhereMoneyV4',OLD_DB='WhereMoneyDB',STORE='appdata',LS_KEY='WhereMoneyData';
+const categories={expense:['طعام','مواصلات','تسوق','فواتير','صحة','ترفيه','تعليم','سكن','سيارة','أخرى'],income:['راتب','عمل','استثمار','هدية','مشروع','أخرى']};
+let db=null,ready=false,rev=0,migrated=false,pin=null,busy=false,type='expense',transactions=[],goals=[],recurring=[],debts=[],payments=[],budget=0,calendarDate=new Date(),selectedDate='';
+const localDate=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>localDate(),monthNow=()=>today().slice(0,7),money=n=>Math.round(Number(n)||0).toLocaleString('en-US'),uid=()=>Date.now()+Math.floor(Math.random()*100000);
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let ext={};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const parse=v=>{try{return JSON.parse(v)}catch(e){return null}};
+// iOS web views sometimes never answer, so every database call has a time limit.
+const limit=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('IndexedDB timeout')),3000))]);
+const wait=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+function openDB(name){const r=indexedDB.open(name);r.onupgradeneeded=()=>{if(name===DB_NAME)r.result.createObjectStore(STORE,{keyPath:'key'})};return limit(wait(r))}
+const read=(d,name,method,key)=>limit(wait(d.transaction(name,'readonly').objectStore(name)[method](key)));
+function idbWrite(value){return limit(new Promise((ok,no)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put({key:'state',value});tx.oncomplete=()=>ok();tx.onerror=tx.onabort=()=>no(tx.error||Error('فشل الحفظ'))}))}
+function snapshot(){return {transactions,goals,recurring,debts,payments,budget,ext}}
+const num=v=>Number(v)||0,str=v=>String(v??''),arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[],isDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v);
+const idOf=v=>Number(v)||uid();
+function restore(d){
+ transactions=arr(d.transactions).map(t=>({...t,id:idOf(t.id),name:str(t.name),amount:num(t.amount),type:t.type==='income'?'income':'expense',category:str(t.category||'أخرى'),date:isDate(t.date)?t.date:today(),note:str(t.note)}));
+ goals=arr(d.goals).map(g=>({id:idOf(g.id),name:str(g.name),target:num(g.target)||1,saved:num(g.saved)}));
+ recurring=arr(d.recurring).map(r=>({...r,id:idOf(r.id),name:str(r.name),amount:num(r.amount),category:str(r.category||'أخرى'),frequency:['weekly','monthly','yearly'].includes(r.frequency)?r.frequency:'monthly',nextDate:isDate(r.nextDate)?r.nextDate:today()}));
+ debts=arr(d.debts).map(x=>({...x,id:idOf(x.id),person:str(x.person),amount:num(x.amount),direction:x.direction==='owing'?'owing':'owed',dueDate:isDate(x.dueDate)?x.dueDate:'',cash:x.cash===true}));
+ payments=arr(d.payments).map(p=>({...p,id:idOf(p.id),debtId:num(p.debtId),amount:num(p.amount),cash:p.cash===true}));
+ budget=num(d.budget);
+ const e=d.ext||{};ext={payday:Math.min(31,Math.max(1,num(e.payday)||1)),rate:num(e.rate),oilEvery:num(e.oilEvery)||5000,lastBackup:num(e.lastBackup)}}
+const union=(a,b)=>[...arr(a),...arr(b).filter(y=>!arr(a).some(x=>Number(x.id)===Number(y.id)))];
+// Read data left by earlier versions. Old copies are never deleted.
+async function readOld(){
+ const out={ok:false,data:{},pin:null};
+ try{
+  const d=await openDB(OLD_DB),has=n=>d.objectStoreNames.contains(n);
+  if(has(STORE))out.data=(await read(d,STORE,'get','state'))?.value||{};
+  if(has('transactions')){
+   out.data.transactions=union(out.data.transactions,await read(d,'transactions','getAll'));
+   if(has('goals'))out.data.goals=union(out.data.goals,await read(d,'goals','getAll'));
+   if(has('settings')){
+    const get=async k=>(await read(d,'settings','get',k))?.value;
+    out.data.budget=out.data.budget||await get('budget');
+    const salt=await get('pinSalt'),hash=await get('pinHash');
+    if(salt&&hash)out.pin={salt,hash};
+   }
+  }else out.data.transactions=union(out.data.transactions,parse(store.get('wm_data')));
+  d.close();out.ok=true;
+ }catch(e){console.warn(e);out.data.transactions=union(out.data.transactions,parse(store.get('wm_data')))}
+ out.data.budget=out.data.budget||num(store.get('wm_budget'));
+ return out}
+const state=()=>({...snapshot(),rev,migrated,pin});
+async function persist(){
+ if((parse(store.get(LS_KEY))?.rev||0)>rev){alert('البيانات تغيرت من نافذة ثانية. سيتم التحديث، ثم أعد العملية.');location.reload();throw Error('stale')}
+ rev++;
+ const data=state(),local=store.set(LS_KEY,JSON.stringify(data));
+ let idb=false;
+ if(db)try{await idbWrite(data);idb=true}catch(e){console.warn(e);db=null}
+ if(!local&&!idb){rev--;throw Error('فشل حفظ البيانات')}
+ updateStatus()}
+async function commit(change){
+ if(!ready){alert('انتظر تهيئة التخزين');return false}
+ if(busy)return false;
+ busy=true;
+ const before=JSON.stringify(state());
+ try{change();await persist();renderAll();return true}
+ catch(e){const o=JSON.parse(before);restore(o);pin=o.pin;renderAll();alert('فشل الحفظ: '+e.message);return false}
+ finally{busy=false}}
+async function init(){
+ try{
+  let fromDB=null;
+  try{db=await openDB(DB_NAME);fromDB=(await read(db,STORE,'get','state'))?.value}catch(e){console.warn(e);db=null}
+  const fromLS=parse(store.get(LS_KEY));
+  // Use whichever copy is newer.
+  const saved=[fromDB,fromLS].filter(Boolean).sort((a,b)=>(b.rev||0)-(a.rev||0))[0]||{};
+  restore(saved);rev=saved.rev||0;migrated=!!saved.migrated;pin=saved.pin||null;
+  if(!migrated){
+   const old=await readOld(),o=old.data;
+   restore({transactions:union(transactions,o.transactions),goals:union(goals,o.goals),recurring:union(recurring,o.recurring),debts:union(debts,o.debts),payments:union(payments,o.payments),budget:budget||o.budget,ext});
+   pin=pin||old.pin;migrated=old.ok;
+   if(old.ok||transactions.length)await persist();
+  }
+  ready=true;
+  if(pin)$('lockScreen').classList.add('show');
+  $('dbStatus').textContent=db?'✓ قاعدة البيانات تعمل (IndexedDB)':'✓ التخزين البديل يعمل (Local Storage)';
+  $('budgetInput').value=budget||'';
+  renderAll();updateStatus();
+ }catch(e){console.error(e);$('dbStatus').textContent='تعذر تهيئة التخزين: '+e.message;alert('تعذر تشغيل التخزين: '+e.message)}}
+function updateStatus(){if(!$('recordCount'))return;$('recordCount').textContent=`${transactions.length} عملية · ${debts.length} دين · ${recurring.length} التزام متكرر`}
+function fillCategories(){const fill=(id,list)=>$(id).innerHTML=list.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join('');fill('txCategory',categories.expense);fill('editCategory',categories.expense);fill('recCategory',categories.expense)}
+function setType(t){type=t;$('expenseType').classList.toggle('selected',t==='expense');$('incomeType').classList.toggle('selected',t==='income');$('txCategory').innerHTML=categories[t].map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join('')}
+function go(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else{const ids=['home','smart','transactions','analytics','recurring','debts','calendar','networth','assistant','savings','settings'];document.querySelectorAll('nav button')[ids.indexOf(id)]?.classList.add('active')}if(id==='calendar')renderCalendar();if(id==='assistant')runInsights();if(id==='networth')renderNetWorth()}
+function totals(list){const income=list.filter(t=>t.type==='income').reduce((s,t)=>s+Number(t.amount),0),expense=list.filter(t=>t.type==='expense').reduce((s,t)=>s+Number(t.amount),0);return{income,expense,balance:income-expense}}
+function txHTML(t){const inc=t.type==='income';return `<div class="transaction"><div class="tx-icon">${inc?'💰':'💳'}</div><div class="tx-info"><div class="tx-name">${safe(t.name)}</div><div class="tx-date">${safe(t.category)} · ${safe(t.date)}</div></div><div class="tx-amount ${inc?'green':'red'}">${inc?'+':'−'}${money(t.amount)}</div><div class="tx-actions"><button onclick="editTransaction(${Number(t.id)})">✎</button><button onclick="deleteTransaction(${Number(t.id)})">×</button></div></div>`}
+async function addTransaction(){const name=$('txName').value.trim(),raw=Number($('txAmount').value),usd=$('txCurrency').value==='USD',date=$('txDate').value;if(usd&&!ext.rate)return alert('حدد سعر الدولار أولاً من صفحة "ذكي"');const amount=usd?Math.round(raw*ext.rate):raw;if(!name||!Number.isFinite(amount)||amount<=0||!date)return alert('أكمل بيانات العملية بشكل صحيح');const item={id:uid(),name,amount,type,category:$('txCategory').value,date,note:[usd?raw+'$ بسعر '+ext.rate:'',$('txNote').value.trim()].filter(Boolean).join(' · ')};if(await commit(()=>transactions.unshift(item))){$('txName').value='';$('txAmount').value='';$('txNote').value='';alert('تم حفظ العملية بنجاح')}}
+function renderHome(){const t=totals(transactions),ds=debtSums();const bal=cashBalance();$('balance').textContent=(bal<0?'−':'')+money(Math.abs(bal));$('income').textContent=money(t.income);$('expense').textContent=money(t.expense);$('owedToMe').textContent=money(ds.owed);$('iOwe').textContent=money(ds.owing);$('recent').innerHTML=transactions.length?transactions.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,5).map(txHTML).join(''):'<div class="empty">لا توجد عمليات بعد.</div>';const soon=recurring.filter(r=>r.active!==false).sort((a,b)=>a.nextDate.localeCompare(b.nextDate)).slice(0,3);$('upcomingSummary').innerHTML=soon.length?soon.map(r=>`<div class="item-card"><div class="item-top"><b>${safe(r.name)}</b><span class="gold">${money(r.amount)} د.ع</span></div><div class="item-sub">${safe(r.nextDate)} · ${freqLabel(r.frequency)}</div></div>`).join(''):'<div class="empty">ما عندك التزامات متكررة.</div>'}
+function renderTransactions(){const q=($('search')?.value||'').toLowerCase(),f=$('filterType')?.value||'all',m=$('filterMonth')?.value||'';const list=transactions.filter(t=>(f==='all'||t.type===f)&&(!m||String(t.date).startsWith(m))&&(!q||(t.name+' '+t.category+' '+(t.note||'')).toLowerCase().includes(q))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));$('transactionList').innerHTML=list.length?list.map(txHTML).join(''):'<div class="empty">لا توجد نتائج.</div>'}
+function renderAnalytics(){const m=totals(transactions.filter(t=>String(t.date).startsWith(monthNow())));$('monthIncome').textContent=money(m.income);$('monthExpense').textContent=money(m.expense);const cats={};transactions.filter(t=>t.type==='expense'&&t.date.startsWith(monthNow())).forEach(t=>cats[t.category]=(cats[t.category]||0)+Number(t.amount));const total=Object.values(cats).reduce((a,b)=>a+b,0),max=Math.max(1,...Object.values(cats));$('categories').innerHTML=Object.keys(cats).length?Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="category"><div class="cat-top"><span>${safe(k)}</span><b>${money(v)} د.ع</b></div><div class="cat-bar"><div style="width:${v/max*100}%"></div></div><div class="muted">${(v/total*100).toFixed(1)}% من المصروفات</div></div>`).join(''):'<div class="empty">أضف مصروفات لعرض التحليل.</div>';const p=budget?m.expense/budget*100:0;$('budgetBar').style.width=Math.min(100,p)+'%';$('budgetBar').style.background=p>100?'#ff8292':'#35d6a1';$('budgetInfo').textContent=budget?`استخدمت ${p.toFixed(1)}% من الميزانية. `+(budget>=m.expense?`المتبقي ${money(budget-m.expense)} د.ع`:`تجاوزتها بـ ${money(m.expense-budget)} د.ع`):'حدد ميزانيتك الشهرية.';drawChart()}
+function drawChart(){const c=$('chart'),ctx=c.getContext('2d'),months=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);months.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`)}const vals=months.map(m=>transactions.filter(t=>t.type==='expense'&&String(t.date).startsWith(m)).reduce((s,t)=>s+Number(t.amount),0)),max=Math.max(1,...vals),w=c.width,bottom=230,left=30,bw=(w-left-10)/6;ctx.clearRect(0,0,w,c.height);vals.forEach((v,i)=>{const h=v/max*170,x=left+i*bw+8;ctx.fillStyle='#35d6a1';ctx.fillRect(x,bottom-h,bw-16,h);ctx.fillStyle='#91a2b8';ctx.font='13px Arial';ctx.textAlign='center';ctx.fillText(months[i].slice(5),x+(bw-16)/2,260)})}
+async function saveBudget(){const v=Number($('budgetInput').value);if(!Number.isFinite(v)||v<0)return alert('أدخل ميزانية صحيحة');if(await commit(()=>budget=v))alert('تم حفظ الميزانية')}
+async function deleteTransaction(id){const item=transactions.find(t=>t.id===id);if(item&&confirm('حذف العملية؟')&&await commit(()=>transactions=transactions.filter(t=>t.id!==id)))offerUndo(item)}
+function editTransaction(id){const t=transactions.find(x=>x.id===id);if(!t)return;$('editId').value=id;$('editName').value=t.name;$('editAmount').value=t.amount;$('editCategory').innerHTML=categories[t.type].map(x=>`<option>${safe(x)}</option>`).join('');$('editCategory').value=t.category;$('editDate').value=t.date;$('editNote').value=t.note||'';$('editModal').classList.add('show')}
+function closeEdit(){$('editModal').classList.remove('show')}
+async function saveEdit(){const id=Number($('editId').value),name=$('editName').value.trim(),amount=Number($('editAmount').value),date=$('editDate').value;if(!name||!(amount>0)||!Number.isFinite(amount)||!date)return alert('بيانات غير صحيحة');const category=$('editCategory').value,note=$('editNote').value.trim();if(await commit(()=>Object.assign(transactions.find(x=>x.id===id),{name,amount,date,category,note})))closeEdit()}
+async function addGoal(){const name=$('goalName').value.trim(),target=Number($('goalTarget').value),saved=Number($('goalSaved').value||0);if(!name||!(target>0)||!(saved>=0))return alert('أدخل بيانات صحيحة');if(await commit(()=>goals.push({id:uid(),name,target,saved}))){$('goalName').value='';$('goalTarget').value='';$('goalSaved').value=''}}
+async function addToGoal(id){const input=prompt('المبلغ المضاف (للسحب اكتبه بالسالب)');if(input===null)return;const v=Number(input.replace(/,/g,'')),g=goals.find(x=>x.id===id);if(!g||!Number.isFinite(v)||!v||g.saved+v<0)return alert('أدخل مبلغاً صحيحاً بأرقام إنكليزية');await commit(()=>goals.find(x=>x.id===id).saved+=v)}
+async function deleteGoal(id){if(confirm('حذف الهدف؟'))await commit(()=>goals=goals.filter(g=>g.id!==id))}
+function renderGoals(){$('goalsList').innerHTML=goals.length?goals.map(g=>{const p=Math.min(100,Number(g.saved)/Number(g.target)*100);return `<div class="card"><div class="item-top"><b>${safe(g.name)}</b><button class="small-btn" onclick="deleteGoal(${g.id})">حذف</button></div><div class="muted">${money(g.saved)} / ${money(g.target)} د.ع</div><div class="progress"><div style="width:${p}%"></div></div><div class="muted">${p.toFixed(1)}% مكتمل</div><button class="secondary" onclick="addToGoal(${g.id})">+ إضافة مبلغ</button></div>`}).join(''):'<div class="card empty">لا توجد أهداف ادخار.</div>'}
+function freqLabel(f){return({weekly:'أسبوعي',monthly:'شهري',yearly:'سنوي'})[f]||f}
+async function addRecurring(){const name=$('recName').value.trim(),amount=Number($('recAmount').value),nextDate=$('recNext').value;if(!name||!(amount>0)||!Number.isFinite(amount)||!nextDate)return alert('أكمل البيانات');const item={id:uid(),name,amount,category:$('recCategory').value,frequency:$('recFrequency').value,nextDate,day:Number(nextDate.slice(8)),active:true};if(await commit(()=>recurring.push(item))){$('recName').value='';$('recAmount').value='';$('recNext').value='';alert('تمت الإضافة')}}
+// Move to the next due date, keeping the original day (31 Jan -> 28 Feb -> 31 Mar).
+function nextDue(r){const [y,m,d]=r.nextDate.split('-').map(Number);if(r.frequency==='weekly')return localDate(new Date(y,m-1,d+7));const ny=r.frequency==='yearly'?y+1:y,nm=r.frequency==='yearly'?m-1:m;return localDate(new Date(ny,nm,Math.min(r.day||d,new Date(ny,nm+1,0).getDate())))}
+async function payRecurring(id){const r=recurring.find(x=>x.id===id);if(!r||!confirm('تسجيل دفع '+r.name+' بمبلغ '+money(r.amount)+'؟'))return;await commit(()=>{const x=recurring.find(y=>y.id===id);transactions.unshift({id:uid(),name:x.name,amount:x.amount,type:'expense',category:x.category,date:today(),note:'التزام متكرر'});x.day=x.day||Number(x.nextDate.slice(8));x.nextDate=nextDue(x)})}
+async function deleteRecurring(id){if(confirm('حذف الالتزام؟'))await commit(()=>recurring=recurring.filter(x=>x.id!==id))}
+async function toggleRecurring(id){await commit(()=>{const r=recurring.find(x=>x.id===id);r.active=r.active===false})}
+function renderRecurring(){$('recurringList').innerHTML=recurring.length?recurring.map(r=>`<div class="item-card"><div class="item-top"><b>${safe(r.name)}</b><b class="gold">${money(r.amount)} د.ع</b></div><div class="item-sub">${safe(r.category)} · ${freqLabel(r.frequency)}<br>الاستحقاق: ${safe(r.nextDate)} · ${r.active===false?'متوقف':'نشط'}</div><div class="types"><button onclick="payRecurring(${r.id})">تم الدفع</button><button onclick="toggleRecurring(${r.id})">${r.active===false?'تفعيل':'إيقاف'}</button><button onclick="deleteRecurring(${r.id})">حذف</button></div></div>`).join(''):'<div class="card empty">لا توجد مصاريف متكررة.</div>'}
+function paid(id){return payments.filter(p=>p.debtId===id).reduce((s,p)=>s+Number(p.amount),0)}function remaining(d){return Math.max(0,Number(d.amount)-paid(d.id))}
+function debtCash(){const sign=d=>d.direction==='owed'?-1:1;return debts.reduce((s,d)=>s+(d.cash?sign(d)*d.amount:0)-sign(d)*payments.filter(p=>p.debtId===d.id&&p.cash).reduce((a,p)=>a+p.amount,0),0)}
+const cashBalance=()=>totals(transactions).balance+debtCash();
+function debtSums(){return debts.reduce((s,d)=>{s[d.direction]+=remaining(d);return s},{owed:0,owing:0})}
+async function addDebt(){const person=$('debtPerson').value.trim(),amount=Number($('debtAmount').value);if(!person||!(amount>0)||!Number.isFinite(amount))return alert('أدخل الاسم والمبلغ');const item={id:uid(),person,amount,direction:$('debtDirection').value,dueDate:$('debtDue').value,note:$('debtNote').value,cash:$('debtCash').checked};if(await commit(()=>debts.unshift(item))){$('debtPerson').value='';$('debtAmount').value='';$('debtDue').value='';$('debtNote').value='';$('debtCash').checked=true}}
+async function deleteDebt(id){if(confirm('حذف الدين ودفعاته؟ سينلغي تأثيره على الرصيد.'))await commit(()=>{debts=debts.filter(d=>d.id!==id);payments=payments.filter(p=>p.debtId!==id)})}
+function renderDebts(){const s=debtSums();$('debtOwed').textContent=money(s.owed);$('debtOwing').textContent=money(s.owing);$('debtsList').innerHTML=debts.length?debts.map(d=>`<div class="item-card"><div class="item-top"><b>${safe(d.person)}</b><span>${d.direction==='owed'?'إلك':'عليك'}</span></div><div class="item-sub">الأصل ${money(d.amount)} · المدفوع ${money(paid(d.id))}<br>المتبقي ${money(remaining(d))} د.ع ${d.dueDate?'· '+safe(d.dueDate):''}</div><button class="small-btn" onclick="addDebtPayment(${d.id})">تسجيل دفعة</button><button class="small-btn" onclick="deleteDebt(${d.id})">حذف</button></div>`).join(''):'<div class="empty">لا توجد ديون.</div>'}
+async function addDebtPayment(id){const d=debts.find(x=>x.id===id);if(!d)return;const input=prompt('أدخل مبلغ الدفعة، المتبقي '+money(remaining(d)));if(input===null)return;const a=Number(input.replace(/,/g,''));if(!(a>0)||a>remaining(d))return alert('مبلغ غير صحيح');await commit(()=>payments.push({id:uid(),debtId:id,amount:a,date:today(),cash:true}))}
+function renderNetWorth(){const t=totals(transactions),s=debtSums(),bal=cashBalance(),nw=bal+s.owed-s.owing;$('netWorthValue').textContent=(nw<0?'−':'')+money(Math.abs(nw));$('nwCash').textContent=(bal<0?'−':'')+money(Math.abs(bal));$('nwReceivable').textContent=money(s.owed);$('nwPayable').textContent=money(s.owing);$('nwGoals').textContent=money(goals.reduce((a,g)=>a+Number(g.saved||0),0))}
+function eventsFor(date){const a=[];transactions.filter(t=>t.date===date).forEach(t=>a.push({name:t.name,detail:(t.type==='income'?'دخل':'مصروف')+' · '+money(t.amount)}));recurring.filter(r=>r.active!==false&&r.nextDate===date).forEach(r=>a.push({name:r.name,detail:'التزام متكرر · '+money(r.amount)}));debts.filter(d=>d.dueDate===date&&remaining(d)>0).forEach(d=>a.push({name:'استحقاق: '+d.person,detail:'متبقي '+money(remaining(d))}));return a}
+function renderCalendar(){const y=calendarDate.getFullYear(),m=calendarDate.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();$('calendarTitle').textContent=calendarDate.toLocaleDateString('ar-IQ',{month:'long',year:'numeric'});let h=['أحد','اثن','ثلا','أرب','خمي','جمع','سبت'].map(x=>`<div class="cal-head">${x}</div>`).join('');for(let i=0;i<first;i++)h+='<div></div>';for(let n=1;n<=days;n++){const d=`${y}-${String(m+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`;h+=`<button class="cal-cell ${d===today()?'today':''} ${eventsFor(d).length?'has-event':''}" onclick="selectDate('${d}')">${n}</button>`}$('calendarGrid').innerHTML=h;renderCalendarEvents()}
+function changeCalendar(n){calendarDate.setDate(1);calendarDate.setMonth(calendarDate.getMonth()+n);renderCalendar()}
+function selectDate(d){selectedDate=d;renderCalendarEvents()}
+function renderCalendarEvents(){if(!selectedDate)selectedDate=today();$('selectedDateTitle').textContent='أحداث '+selectedDate;const a=eventsFor(selectedDate);$('calendarEvents').innerHTML=a.length?a.map(x=>`<div class="item-card"><b>${safe(x.name)}</b><div class="item-sub">${safe(x.detail)}</div></div>`).join(''):'<div class="empty">لا توجد أحداث بهذا اليوم.</div>'}
+function runInsights(){const all=totals(transactions),m=totals(transactions.filter(t=>String(t.date).startsWith(monthNow()))),cats={};transactions.filter(t=>t.type==='expense').forEach(t=>cats[t.category]=(cats[t.category]||0)+Number(t.amount));const top=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0],s=debtSums();let a=[];if(!transactions.length&&!debts.length)a.push('ابدأ بتسجيل دخلك ومصروفاتك حتى يظهر التحليل.');else{a.push('رصيدك المسجل: '+money(cashBalance())+' دينار.');a.push('مصروفات الشهر: '+money(m.expense)+' دينار، والدخل: '+money(m.income)+' دينار.');if(top)a.push('أعلى تصنيف صرف: '+top[0]+' بمبلغ '+money(top[1])+' دينار.');if(s.owing)a.push('ديون عليك: '+money(s.owing)+' دينار.');if(s.owed)a.push('مبالغ إلك: '+money(s.owed)+' دينار.');if(budget)a.push('المتبقي من الميزانية: '+money(budget-m.expense)+' دينار.');else a.push('حدد ميزانية شهرية لتحصل على متابعة أفضل.')} $('aiSummary').innerHTML=a.map(x=>`<div class="item-card">${safe(x)}</div>`).join('')}
+function answerQuestion(){const q=$('aiQuestion').value.trim().replace(/[أإآ]/g,'ا'),all=totals(transactions),m=totals(transactions.filter(t=>String(t.date).startsWith(monthNow()))),cats={};transactions.filter(t=>t.type==='expense').forEach(t=>cats[t.category]=(cats[t.category]||0)+Number(t.amount));const top=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];let a='اسألني عن الرصيد أو الدخل أو المصروفات أو أكثر تصنيف صرف.';if(!q)return alert('اكتب سؤالك');if(q.includes('اكثر')||q.includes('اعلى'))a=top?'أكثر تصنيف صرف هو '+top[0]+' بمبلغ '+money(top[1])+' دينار.':'لا توجد مصروفات كافية.';else if(q.includes('شهر'))a='مصروفات هذا الشهر '+money(m.expense)+' ودخلك '+money(m.income)+' دينار.';else if(q.includes('رصيد')||q.includes('فلوس'))a='رصيدك '+money(cashBalance())+' دينار.';else if(q.includes('دخل'))a='إجمالي دخلك '+money(all.income)+' دينار.';else if(q.includes('مصروف'))a='إجمالي مصروفاتك '+money(all.expense)+' دينار.';$('aiAnswer').style.display='block';$('aiAnswer').textContent=a}
+async function exportBackup(){if(!ready)return alert('انتظر تهيئة التخزين');try{const data={app:'WhereMoney',version:4,exportedAt:new Date().toISOString(),currency:'IQD',...snapshot()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name='WhereMoney-Backup-'+today()+'.json';if(navigator.share&&navigator.canShare){const file=new File([blob],name,{type:'application/json'});if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'WhereMoney Backup'});await commit(()=>ext.lastBackup=Date.now());$('backupStatus').textContent='تم فتح قائمة المشاركة؛ اختر حفظ في الملفات.';return}}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);await commit(()=>ext.lastBackup=Date.now());$('backupStatus').textContent='تم تجهيز النسخة الاحتياطية.'}catch(e){$('backupStatus').textContent='فشل التصدير: '+e.message;alert('فشل التصدير: '+e.message)}}
+async function importBackup(){const f=$('backupFile').files[0];if(!f)return alert('اختر ملف JSON');if(!confirm('سيتم استبدال البيانات الحالية. هل تريد المتابعة؟'))return;let d;try{d=JSON.parse(await f.text());if(d.app!=='WhereMoney'||!Array.isArray(d.transactions)||!Number.isFinite(Number(d.budget)))throw 0;for(const k of ['transactions','goals','recurring','debts','payments'])if(d[k]!==undefined&&(!Array.isArray(d[k])||d[k].some(x=>!x||!Number.isFinite(Number(x.id))||!(Number(k==='goals'?x.target:x.amount)>0))))throw 0}catch(e){return alert('الملف غير صالح')}if(await commit(()=>restore(d))){$('backupFile').value='';$('budgetInput').value=budget||'';alert('تمت استعادة البيانات')}}
+async function derivePin(code,salt){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new Uint8Array(salt),iterations:150000,hash:'SHA-256'},key,256);return Array.from(new Uint8Array(bits)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function setPin(){const code=$('newPin').value;if(!/^\d{4,8}$/.test(code))return alert('اختر رمزاً من 4 إلى 8 أرقام');if(!window.crypto?.subtle)return alert('القفل يحتاج HTTPS أو localhost');const salt=Array.from(crypto.getRandomValues(new Uint8Array(16))),hash=await derivePin(code,salt);if(await commit(()=>pin={salt,hash})){$('newPin').value='';alert('تم تفعيل القفل')}}
+async function removePin(){if(!pin)return alert('القفل غير مفعل');const code=prompt('أدخل الرمز الحالي');if(code===null)return;if(await derivePin(code,pin.salt)!==pin.hash)return alert('رمز غير صحيح');if(await commit(()=>pin=null))alert('تم إلغاء القفل')}
+async function unlock(){if(!pin)return;const left=Math.ceil((num(store.get('wm_lockUntil'))-Date.now())/1000);if(left>0)return $('lockError').textContent=`انتظر ${left} ثانية`;const hash=await derivePin($('unlockPin').value,pin.salt);$('unlockPin').value='';if(hash===pin.hash){store.del('wm_fails');$('lockError').textContent='';$('lockScreen').classList.remove('show')}else{const n=num(store.get('wm_fails'))+1;store.set('wm_fails',n);if(n>=5)store.set('wm_lockUntil',Date.now()+30000);$('lockError').textContent=n>=5?'رمز غير صحيح. انتظر 30 ثانية':'رمز غير صحيح'}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&pin)$('lockScreen').classList.add('show')});
+function renderAll(){renderHome();renderTransactions();renderAnalytics();renderGoals();renderRecurring();renderDebts();renderNetWorth();renderCalendar();renderSmart()}
+
+/* ===== Smart features ===== */
+const lastDay=(y,m)=>new Date(y,m+1,0).getDate();
+function nextPayday(){const n=new Date(),at=m=>new Date(n.getFullYear(),m,Math.min(ext.payday,lastDay(n.getFullYear(),m)));let p=at(n.getMonth());if(localDate(p)<=today())p=at(n.getMonth()+1);return localDate(p)}
+const daysBetween=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+function freeMoney(){
+ const end=nextPayday();let bills=0;
+ recurring.filter(r=>r.active!==false).forEach(r=>{let x={...r};for(let i=0;i<60&&x.nextDate<end;i++){bills+=x.amount;x.nextDate=nextDue(x)}});
+ const owing=debts.filter(d=>d.direction==='owing'&&d.dueDate&&d.dueDate<end).reduce((s,d)=>s+remaining(d),0);
+ const saved=goals.reduce((s,g)=>s+g.saved,0),days=Math.max(1,daysBetween(today(),end));
+ return {end,days,bills,owing,saved,free:cashBalance()-bills-owing-saved}}
+const signed=n=>(n<0?'−':'')+money(Math.abs(n));
+const latin=v=>String(v).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٬,]/g,'').replace(/٫/g,'.');
+const WORDS={'سيارة':['بنزين','زيت','تاير','غسل','تصليح'],'طعام':['اكل','غدا','عشا','فطور','قهوة','مطعم','كوفي','ماي'],'مواصلات':['تكسي','تاكسي','خط','كروة'],'فواتير':['نت','انترنت','كهرباء','مولدة','رصيد','اشتراك'],'صحة':['دكتور','صيدلية','دوا'],'تسوق':['عطر','ملابس','سوق'],'ترفيه':['لعبة','سينما'],'سكن':['ايجار']};
+const plain=v=>v.replace(/[أإآ]/g,'ا').trim();
+function parseQuick(line){
+ const text=latin(line).trim(),m=text.match(/(\d+(?:\.\d+)?)\s*(\$|دولار|الف|ألف)?/);
+ if(!m)return null;
+ let amount=Number(m[1]),note='';const name=text.replace(m[0],' ').replace(/\s+/g,' ').trim();
+ if(!name||!(amount>0))return null;
+ if(m[2]==='$'||m[2]==='دولار'){if(!ext.rate)return {error:'حدد سعر الدولار أولاً من صفحة "ذكي"'};note=amount+'$ بسعر '+ext.rate;amount=Math.round(amount*ext.rate)}
+ else if(m[2]||amount<1000)amount*=1000;
+ const prev=transactions.find(t=>plain(t.name)===plain(name));
+ const kind=prev?prev.type:/راتب|وارد|استلمت/.test(name)?'income':'expense';
+ const words=plain(name).split(' ');
+ const category=prev?prev.category:kind==='income'?(name.includes('راتب')?'راتب':'أخرى'):Object.keys(WORDS).find(c=>WORDS[c].some(w=>words.includes(w)||words.includes('ال'+w)))||'أخرى';
+ return {id:uid(),name,amount,type:kind,category,date:today(),note}}
+async function quickAdd(){
+ const item=parseQuick($('quickLine').value);
+ if(!item)return alert('اكتب مثلاً: بنزين 25');
+ if(item.error)return alert(item.error);
+ if(!confirm(`${item.type==='income'?'دخل':'مصروف'}: ${item.name}\n${money(item.amount)} د.ع · ${item.category}\nأحفظها؟`))return;
+ if(await commit(()=>transactions.unshift(item)))$('quickLine').value=''}
+let favs=[];
+function findFavs(){const map={};transactions.filter(t=>t.type==='expense').forEach(t=>{const k=plain(t.name);map[k]=map[k]||{count:0,t};map[k].count++});return Object.values(map).filter(x=>x.count>=2).sort((a,b)=>b.count-a.count).slice(0,4).map(x=>x.t)}
+async function addFav(i){const f=favs[i];if(!f||!confirm('تسجيل '+f.name+' بمبلغ '+money(f.amount)+'؟'))return;await commit(()=>transactions.unshift({id:uid(),name:f.name,amount:f.amount,type:'expense',category:f.category,date:today(),note:''}))}
+function forecast(){
+ if(!budget)return '';
+ const day=new Date().getDate(),spent=totals(transactions.filter(t=>t.date.startsWith(monthNow())&&t.date<=today())).expense;
+ if(spent>budget)return '⚠️ تجاوزت ميزانية هذا الشهر.';
+ if(day<5||!spent)return '';
+ const hit=Math.floor(budget/(spent/day))+1,n=new Date();
+ return hit<=lastDay(n.getFullYear(),n.getMonth())?`⚠️ إذا تبقى على هالصرف راح تتجاوز الميزانية يوم ${hit}.`:'✓ صرفك ضمن الميزانية لحد الآن.'}
+function canBuy(){
+ const price=Number(latin($('buyPrice').value));if(!(price>0))return alert('اكتب السعر');
+ const f=freeMoney(),left=f.free-price;
+ let a=left<0?`❌ ما يكفي. ينقصك ${money(-left)} د.ع بدون ما تمس الالتزامات والمدخرات.`:`${left<f.free*0.5?'⚠️ تگدر، بس ياخذ أكثر من نص المتاح.':'✓ تگدر تشتريه.'} يبقى ${money(left)} د.ع، يعني ${money(left/f.days)} باليوم لحد الراتب.`;
+ $('buyAnswer').textContent=a}
+async function saveSmart(){
+ const payday=Number(latin($('payday').value)),rate=Number(latin($('rate').value)||0),every=Number(latin($('oilEvery').value));
+ if(!(payday>=1&&payday<=31)||!(rate>=0)||!(every>0))return alert('تأكد من القيم');
+ if(await commit(()=>Object.assign(ext,{payday,rate,oilEvery:every})))alert('تم الحفظ')}
+async function addCar(){
+ const kind=$('carKind').value,amount=Number(latin($('carAmount').value)),km=Number(latin($('carKm').value)||0);
+ if(!(amount>0)||!(km>=0))return alert('أدخل المبلغ');
+ if(kind==='زيت'&&!km)return alert('اكتب قراءة العداد حتى أذكرك بالتبديل الجاي');
+ if(await commit(()=>transactions.unshift({id:uid(),name:'التوسان: '+kind,amount,type:'expense',category:'سيارة',date:today(),note:'',car:{kind,km}}))){$('carAmount').value='';$('carKm').value=''}}
+function carInfo(){
+ const all=transactions.filter(t=>t.category==='سيارة'&&t.type==='expense'),sum=l=>l.reduce((s,t)=>s+t.amount,0);
+ let text=`هذا الشهر: ${money(sum(all.filter(t=>t.date.startsWith(monthNow()))))} د.ع\nالمجموع: ${money(sum(all))} د.ع`;
+ const km=Math.max(0,...all.map(t=>Number(t.car?.km)||0)),oil=Math.max(0,...all.filter(t=>t.car?.kind==='زيت').map(t=>Number(t.car.km)||0));
+ if(oil){const left=oil+ext.oilEvery-km;text+=left<=0?'\n⚠️ حان وقت تبديل الزيت':`\nتبديل الزيت الجاي عند ${money(oil+ext.oilEvery)} كم (باقي ${money(left)} حسب آخر قراءة)`}
+ return text}
+function report(){
+ const n=new Date(),day=n.getDate(),pm=new Date(n.getFullYear(),n.getMonth()-1,1),prev=localDate(pm).slice(0,7);
+ const now=totals(transactions.filter(t=>t.date.startsWith(monthNow())&&t.date<=today()));
+ const before=totals(transactions.filter(t=>t.date.startsWith(prev)&&Number(t.date.slice(8))<=day));
+ const cats={};transactions.filter(t=>t.type==='expense'&&t.date.startsWith(monthNow())).forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);
+ const top=Object.entries(cats).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ let r=`تقرير ${monthNow()}\nالدخل: ${money(now.income)}\nالمصروف: ${money(now.expense)}`;
+ if(before.expense){const d=(now.expense-before.expense)/before.expense*100;r+=`\nمقارنة بنفس الفترة من الشهر الماضي: ${d>=0?'أكثر':'أقل'} بـ ${Math.abs(d).toFixed(0)}%`}
+ if(top.length)r+='\nأعلى التصنيفات: '+top.map(([k,v])=>k+' '+money(v)).join('، ');
+ return r}
+async function shareReport(){const text=report();try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);alert('تم نسخ التقرير')}}catch(e){}}
+function toggleHide(){const on=document.body.classList.toggle('hide-money');store.set('wm_hide',on?'1':'0')}
+let removed=null,undoTimer=null;
+function offerUndo(t){removed=t;$('undoBar').style.display='flex';clearTimeout(undoTimer);undoTimer=setTimeout(()=>$('undoBar').style.display='none',8000)}
+async function undoDelete(){const t=removed;if(!t)return;removed=null;$('undoBar').style.display='none';await commit(()=>transactions.unshift(t))}
+function renderSmart(){
+ const f=freeMoney();
+ $('dailyValue').textContent=money(Math.max(0,f.free/f.days));
+ $('dailyInfo').textContent=`المتاح ${signed(f.free)} = الرصيد − التزامات ${money(f.bills+f.owing)} − مدخرات ${money(f.saved)} · باقي ${f.days} يوم للراتب`;
+ $('forecast').textContent=forecast();
+ favs=findFavs();
+ $('favs').innerHTML=favs.map((t,i)=>`<button class="small-btn" onclick="addFav(${i})">${safe(t.name)} · <span class="amt">${money(t.amount)}</span></button>`).join(' ');
+ $('backupWarn').style.display=transactions.length>=5&&Date.now()-ext.lastBackup>14*864e5?'block':'none';
+ $('payday').value=ext.payday;$('rate').value=ext.rate||'';$('oilEvery').value=ext.oilEvery;
+ $('carInfo').textContent=carInfo();$('report').textContent=report()}
+if(store.get('wm_hide')==='1')document.body.classList.add('hide-money');
+
+restore({});$('txDate').value=today();$('filterMonth').value=monthNow();fillCategories();
+init();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
